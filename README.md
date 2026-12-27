@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+**Live app:** https://twiggy-genie-xos7.onrender.com
+
 Order food by chatting. Tell Genie what you want, check the preview, say yes, and track the order.
 
 It uses the challenge data: **120 restaurants, 3,000 dishes, 6 cities** (Bengaluru, Mumbai, Delhi, Hyderabad,
@@ -191,7 +193,7 @@ Results on 2026-12-27, **without the AI model**:
 
 | Check | Result |
 |---|---|
-| Automated tests (Python 3.11, 3.12, 3.13) | 87 passed |
+| Automated tests (Python 3.11, 3.12, 3.13) | 94 passed |
 | Sample requests passed | 40 of 40 (2 are correct refusals) |
 | Diet, allergy, budget, delivery-time violations | 0 |
 | Average tool calls per request | 3.73 |
@@ -199,7 +201,7 @@ Results on 2026-12-27, **without the AI model**:
 
 Read with care:
 - The rules were built using these same 40 requests. New wording will do worse.
-- **The real Groq model has not been tested.** Only a stand-in was used. Run the evaluation with your key and add the results here.
+- The Groq mode was tried by hand on the live app. Its success rate has not been measured.
 - The 2 refusals ask for a nut-free dessert under ₹150 in Mumbai or Hyderabad. The data has none open.
 
 ## Deploy on Render
@@ -215,8 +217,10 @@ Read with care:
 4. After the build, open `/health`. It should show 120 restaurants and 3000 dishes.
 5. Sign up and log in from a private window.
 
-**This has not been deployed or built with Docker yet.** A GitHub check (`.github/workflows/ci.yml`) runs the
-tests and a Docker build on each push.
+The app is deployed on Render. A GitHub check (`.github/workflows/ci.yml`) runs the tests and a Docker build on each push.
+
+**Demo login without a disk:** set `DEMO_EMAIL` and `DEMO_PASSWORD` (8+ characters) in Render. The account is
+created again on every start.
 
 ## Problems and fixes
 | Problem | Fix |
