@@ -87,6 +87,9 @@ def _execute(turn: Turn, name: str, args: dict, parsed: dict):
         for key, value in (("max_price", turn.state["max_total"]), ("max_eta_minutes", parsed.get("max_eta"))):
             if value:
                 args[key] = min(value, args.get(key, value))
+        for key in ("min_spice", "max_spice"):  # "spicy" is a spice filter, even if the model forgets it
+            if parsed.get(key) is not None:
+                args.setdefault(key, parsed[key])
     ok, result = yield from turn.call(name, **args)
     if ok and name == "search_restaurants":
         dishes = [{**d, "restaurant_name": r["name"]} for r in result["restaurants"] for d in r["top_dishes"]][:3]
