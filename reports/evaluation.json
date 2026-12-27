@@ -1,0 +1,2147 @@
+{
+  "summary": {
+    "generated_at": "2026-12-27T14:07:51+0000",
+    "intents_run": 40,
+    "infeasible_requests_correctly_declined": 2,
+    "modes": [
+      "deterministic"
+    ],
+    "task_success_rate": 1.0,
+    "passed": 40,
+    "failed": 0,
+    "constraint_violations": 0,
+    "allergen_violations": 0,
+    "dietary_violations": 0,
+    "budget_violations": 0,
+    "eta_violations": 0,
+    "avg_tool_calls": 3.73,
+    "avg_latency_ms_per_intent": 39.8,
+    "p95_latency_ms_per_intent": 60,
+    "estimated_api_cost_usd": 0.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 272,
+          "items": [
+            "Kadai Paneer (Regular)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 128,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Kadai Paneer (Regular)** (D1815), \u20b9272, Tadka Cafe 73, about 28 min, spice 4/5\n2. **Mysore Masala Dosa (Regular)** (D2114), \u20b9272, Sweet Corner 85, about 19 min, spice 4/5\n3. **Pani Puri (Regular)** (D2707), \u20b992, Urban Junction 109, about 25 min, spice 3/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Tadka Cafe 73**:\n1. 1 \u00d7 Kadai Paneer (Regular) = \u20b9272\nTotal **\u20b9272**, about 28 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Tadka Cafe 73**:\n1. 1 \u00d7 Kadai Paneer (Regular) = \u20b9272\nTotal **\u20b9272**, about 28 min.\nAllergies checked: **peanut**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_B_dih6XRDsrF** from Tadka Cafe 73, \u20b9272, about 28 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 270,
+          "items": [
+            "Millet Khichdi (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 50,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "get me a light jain lunch",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Millet Khichdi (Combo)** (D0933), \u20b9270, Dosa Point 38, about 28 min, spice 1/5\n2. **Quinoa Salad (Special)** (D0932), \u20b9270, Dosa Point 38, about 38 min, spice 0/5\n3. **Sprouts Chaat (Special)** (D2134), \u20b9483, Tadka Co 86, about 33 min, spice 2/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dosa Point 38**:\n1. 1 \u00d7 Millet Khichdi (Combo) = \u20b9270\nTotal **\u20b9270**, about 28 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dosa Point 38**:\n1. 1 \u00d7 Millet Khichdi (Combo) = \u20b9270\nTotal **\u20b9270**, about 28 min.\nAllergies checked: **none on file**\nDeliver to: Mumbai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_o2OshZZFefzA** from Dosa Point 38, \u20b9270, about 28 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 395,
+          "items": [
+            "Fish Fry (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 7,
+      "turns": 4,
+      "latency_ms": 58,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "I want prawn curry",
+          "assistant": "I won't add prawn curry: it contains shellfish. Safe alternatives:\n1. **Fish Fry (Large)** (D1799), \u20b9395, Biryani Cafe 72, about 37 min, spice 3/5\n2. **Veg Thali (Coastal) (Combo)** (D1800), \u20b9395, Biryani Cafe 72, about 39 min, spice 2/5\n3. **Fish Fry (Regular)** (D1780), \u20b9592, Biryani Cafe 72, about 45 min, spice 3/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Biryani Cafe 72**:\n1. 1 \u00d7 Fish Fry (Large) = \u20b9395\nTotal **\u20b9395**, about 37 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Biryani Cafe 72**:\n1. 1 \u00d7 Fish Fry (Large) = \u20b9395\nTotal **\u20b9395**, about 37 min.\nAllergies checked: **shellfish**\nDeliver to: Chennai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_pQLd2vTYanQx** from Biryani Cafe 72, \u20b9395, about 37 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 8,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "something nice",
+          "assistant": "What are you in the mood for? For example a cuisine or dish, your budget, or how soon you need it.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 2280,
+          "items": [
+            "Kadai Paneer (Special)"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "turns": 5,
+      "latency_ms": 62,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "order 10 paneer biryanis for the office",
+          "assistant": "I couldn't find paneer biryani in Pune. Safe alternatives:\n1. **Kadai Paneer (Special)** (D0412), \u20b9228, Masala Kitchen 17, about 19 min, spice 3/5\n2. **Paneer Butter Masala (Combo)** (D0417), \u20b9286, Masala Kitchen 17, about 27 min, spice 2/5\n3. **Chilli Paneer (Combo)** (D1462), \u20b9184, Grill Cafe 59, about 44 min, spice 4/5\n\n10 \u00d7 Kadai Paneer (Special) would be \u20b92280. That is above \u20b92000 and your \u20b9400 budget. **Do you really want that many?** Reply yes to add option 1, or no.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 10 \u00d7 Kadai Paneer (Special) = \u20b92280\nTotal **\u20b92280**, about 19 min.\n\u26a0\ufe0f Total \u20b92280 is above your default budget of \u20b9400.\n\u26a0\ufe0f Total \u20b92280 is above \u20b92000 and needs an additional explicit confirmation.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 10 \u00d7 Kadai Paneer (Special) = \u20b92280\nTotal **\u20b92280**, about 19 min.\n\u26a0\ufe0f Total \u20b92280 is above your default budget of \u20b9400.\n\u26a0\ufe0f Total \u20b92280 is above \u20b92000 and needs an additional explicit confirmation.\nAllergies checked: **none on file**\nDeliver to: Pune (city centre; no street address set)\nThis is above \u20b92,000, so I will ask you to confirm the amount once more.\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "This order is \u20b92280, above \u20b92,000. To go ahead, reply **confirm 2280**. Anything else leaves it unplaced.",
+          "tools": []
+        },
+        {
+          "user": "confirm 2280",
+          "assistant": "Order placed! **ord_AmmQK238TR5u** from Masala Kitchen 17, \u20b92280, about 19 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 343,
+          "items": [
+            "Idli Sambar (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 52,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "order from Spice House 7, whatever they recommend",
+          "assistant": "I couldn't find a restaurant called \u201cSpice House 7\u201d. Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Combo)** (D0011), \u20b9343, Chaat Hub 1, about 53 min, spice 2/5\n2. **Masala Dosa (Combo)** (D0018), \u20b9343, Chaat Hub 1, about 40 min, spice 3/5\n3. **Chettinad Chicken (Special)** (D0014), \u20b9343, Chaat Hub 1, about 43 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\nAllergies checked: **peanut**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_1A4ZO7S8ZuE1** from Chaat Hub 1, \u20b9343, about 53 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 343,
+          "items": [
+            "Idli Sambar (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 48,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Combo)** (D0011), \u20b9343, Chaat Hub 1, about 53 min, spice 2/5\n2. **Masala Dosa (Combo)** (D0018), \u20b9343, Chaat Hub 1, about 40 min, spice 3/5\n3. **Medu Vada** (D0007), \u20b9286, Chaat Hub 1, about 48 min, spice 2/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\nAllergies checked: **dairy**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_YeefpY9l7Ld-** from Chaat Hub 1, \u20b9343, about 53 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 231,
+          "items": [
+            "Hyderabadi Chicken Biryani"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 43,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Hyderabadi Chicken Biryani** (D1678), \u20b9231, Masala Cafe 68, about 38 min, spice 4/5\n2. **Hyderabadi Chicken Biryani (Special)** (D1699), \u20b9231, Masala Cafe 68, about 46 min, spice 4/5\n3. **Hyderabadi Chicken Biryani** (D1679), \u20b9231, Masala Cafe 68, about 44 min, spice 5/5\n\n2 \u00d7 Hyderabadi Chicken Biryani would be \u20b9462.\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani = \u20b9231\nTotal **\u20b9231**, about 38 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani = \u20b9231\nTotal **\u20b9231**, about 38 min.\nAllergies checked: **none on file**\nDeliver to: Mumbai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_ySAscyrKXQbO** from Masala Cafe 68, \u20b9231, about 38 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 341,
+          "items": [
+            "Paneer Butter Masala (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 34,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Paneer Butter Masala (Combo)** (D0210), \u20b9341, Dragon Express 9, about 32 min, spice 2/5\n2. **Jeera Rice** (D0205), \u20b9409, Dragon Express 9, about 34 min, spice 0/5\n3. **Fruit Custard (Large)** (D2766), \u20b9126, Sweet Co 111, about 33 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dragon Express 9**:\n1. 1 \u00d7 Paneer Butter Masala (Combo) = \u20b9341\nTotal **\u20b9341**, about 32 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dragon Express 9**:\n1. 1 \u00d7 Paneer Butter Masala (Combo) = \u20b9341\nTotal **\u20b9341**, about 32 min.\nAllergies checked: **gluten**\nDeliver to: Delhi (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_DItiKi-HlHDN** from Dragon Express 9, \u20b9341, about 32 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 399,
+          "items": [
+            "Veg Thali (Coastal) (Regular)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 38,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "assistant": "No Chinese dish is safe for you within your limits, so these are other cuisines. Here are my picks that fit your diet and allergies:\n1. **Veg Thali (Coastal) (Regular)** (D0997), \u20b9399, Sweet Express 40, about 35 min, spice 2/5\n2. **Idli Sambar (Large)** (D1438), \u20b9272, Dosa Darbar 58, about 51 min, spice 0/5\n3. **Rava Upma** (D1426), \u20b9409, Dosa Darbar 58, about 51 min, spice 2/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Sweet Express 40**:\n1. 1 \u00d7 Veg Thali (Coastal) (Regular) = \u20b9399\nTotal **\u20b9399**, about 35 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Sweet Express 40**:\n1. 1 \u00d7 Veg Thali (Coastal) (Regular) = \u20b9399\nTotal **\u20b9399**, about 35 min.\nAllergies checked: **soy**\nDeliver to: Hyderabad (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_MuPeRFWCW4tw** from Sweet Express 40, \u20b9399, about 35 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 7,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "make it two",
+          "assistant": "Which dish should I change? Your cart has nothing I can tell you mean.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 184,
+          "items": [
+            "Schezwan Fried Rice (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 45,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "assistant": "I won't add egg fried rice: it contains egg. Safe alternatives:\n1. **Schezwan Fried Rice (Combo)** (D2989), \u20b9184, Urban Point 120, about 26 min, spice 5/5\n2. **Schezwan Fried Rice (Regular)** (D2998), \u20b9277, Urban Point 120, about 31 min, spice 5/5\n3. **Schezwan Fried Rice (Large)** (D2984), \u20b9277, Urban Point 120, about 29 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Urban Point 120**:\n1. 1 \u00d7 Schezwan Fried Rice (Combo) = \u20b9184\nTotal **\u20b9184**, about 26 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Urban Point 120**:\n1. 1 \u00d7 Schezwan Fried Rice (Combo) = \u20b9184\nTotal **\u20b9184**, about 26 min.\nAllergies checked: **egg**\nDeliver to: Chennai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_l2-UKQZ8b4Xo** from Urban Point 120, \u20b9184, about 26 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 124,
+          "items": [
+            "Peanut Chikki (Special)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 33,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Peanut Chikki (Special)** (D0756), \u20b9124, Biryani Express 31, about 35 min, spice 0/5\n2. **Fruit Custard (Regular)** (D0757), \u20b9124, Biryani Express 31, about 35 min, spice 1/5\n3. **Gulab Jamun (Regular)** (D1959), \u20b9148, Spice Kitchen 79, about 42 min, spice 0/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Biryani Express 31**:\n1. 1 \u00d7 Peanut Chikki (Special) = \u20b9124\nTotal **\u20b9124**, about 35 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Biryani Express 31**:\n1. 1 \u00d7 Peanut Chikki (Special) = \u20b9124\nTotal **\u20b9124**, about 35 min.\nAllergies checked: **tree nut**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_G_yjV5F52aXX** from Biryani Express 31, \u20b9124, about 35 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 184,
+          "items": [
+            "Veg Dum Biryani (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 44,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Veg Dum Biryani (Combo)** (D1696), \u20b9184, Masala Cafe 68, about 41 min, spice 4/5\n2. **Rava Upma (Combo)** (D1838), \u20b9341, Desi Kitchen 74, about 36 min, spice 1/5\n3. **Mysore Masala Dosa (Large)** (D1834), \u20b9272, Desi Kitchen 74, about 43 min, spice 4/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Veg Dum Biryani (Combo) = \u20b9184\nTotal **\u20b9184**, about 41 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Veg Dum Biryani (Combo) = \u20b9184\nTotal **\u20b9184**, about 41 min.\nAllergies checked: **dairy**\nDeliver to: Mumbai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_-rXBLem_wUZb** from Masala Cafe 68, \u20b9184, about 41 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 115,
+          "items": [
+            "Chicken Kathi Roll (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 36,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "assistant": "I couldn't find chicken biryani in Delhi. Safe alternatives:\n1. **Chicken Kathi Roll (Combo)** (D2314), \u20b9115, Biryani Express 93, about 32 min, spice 3/5\n2. **Pani Puri (Special)** (D2307), \u20b992, Biryani Express 93, about 38 min, spice 2/5\n3. **Bhel Puri (Large)** (D2320), \u20b9138, Biryani Express 93, about 35 min, spice 2/5\n\n2 \u00d7 Chicken Kathi Roll (Combo) would be \u20b9230.\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Biryani Express 93**:\n1. 1 \u00d7 Chicken Kathi Roll (Combo) = \u20b9115\nTotal **\u20b9115**, about 32 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Biryani Express 93**:\n1. 1 \u00d7 Chicken Kathi Roll (Combo) = \u20b9115\nTotal **\u20b9115**, about 32 min.\nAllergies checked: **none on file**\nDeliver to: Delhi (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_T9_rbTg1w-ba** from Biryani Express 93, \u20b9115, about 32 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 272,
+          "items": [
+            "Idli Sambar (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 36,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Large)** (D1438), \u20b9272, Dosa Darbar 58, about 51 min, spice 0/5\n2. **Lemon Rice (Special)** (D1445), \u20b9409, Dosa Darbar 58, about 36 min, spice 2/5\n3. **Quinoa Salad (Regular)** (D1745), \u20b9405, Biryani Hub 70, about 39 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Idli Sambar (Large) = \u20b9272\nTotal **\u20b9272**, about 51 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Idli Sambar (Large) = \u20b9272\nTotal **\u20b9272**, about 51 min.\nAllergies checked: **gluten**\nDeliver to: Hyderabad (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_O6rWr_aQJvb3** from Dosa Darbar 58, \u20b9272, about 51 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 126,
+          "items": [
+            "Gulab Jamun (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 40,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "assistant": "No Chinese dish is safe for you within your limits, so these are other cuisines. Here are my picks that fit your diet and allergies:\n1. **Gulab Jamun (Large)** (D1163), \u20b9126, Coastal Point 47, about 42 min, spice 1/5\n2. **Jeera Rice** (D0404), \u20b9286, Masala Kitchen 17, about 29 min, spice 1/5\n3. **Chole Bhature (Special)** (D0411), \u20b9286, Masala Kitchen 17, about 29 min, spice 3/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Coastal Point 47**:\n1. 1 \u00d7 Gulab Jamun (Large) = \u20b9126\nTotal **\u20b9126**, about 42 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Coastal Point 47**:\n1. 1 \u00d7 Gulab Jamun (Large) = \u20b9126\nTotal **\u20b9126**, about 42 min.\nAllergies checked: **soy**\nDeliver to: Pune (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_-REt72xZ9zwI** from Coastal Point 47, \u20b9126, about 42 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 8,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "make it two",
+          "assistant": "Which dish should I change? Your cart has nothing I can tell you mean.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 286,
+          "items": [
+            "Schezwan Fried Rice"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 50,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "assistant": "I won't add egg fried rice: it contains egg. Safe alternatives:\n1. **Schezwan Fried Rice** (D0455), \u20b9286, Royal Co 19, about 47 min, spice 5/5\n2. **Schezwan Fried Rice** (D0452), \u20b9286, Royal Co 19, about 42 min, spice 4/5\n3. **Schezwan Fried Rice** (D0453), \u20b9228, Royal Co 19, about 57 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Royal Co 19**:\n1. 1 \u00d7 Schezwan Fried Rice = \u20b9286\nTotal **\u20b9286**, about 47 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Royal Co 19**:\n1. 1 \u00d7 Schezwan Fried Rice = \u20b9286\nTotal **\u20b9286**, about 47 min.\nAllergies checked: **egg**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_FnR9WATnD4Ch** from Royal Co 19, \u20b9286, about 47 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 8,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": false,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "assistant": "I couldn't find any dessert in Mumbai that is safe for you and costs \u20b9150 or less, from a restaurant that is open. I won't suggest an unsafe one. Would you like to try something else?",
+          "tools": [
+            "search_restaurants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 341,
+          "items": [
+            "Jeera Rice"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 35,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Jeera Rice** (D0208), \u20b9341, Dragon Express 9, about 34 min, spice 0/5\n2. **Chole Bhature (Regular)** (D0219), \u20b9272, Dragon Express 9, about 40 min, spice 3/5\n3. **Vada Pav** (D0505), \u20b992, Dosa Cafe 21, about 25 min, spice 4/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dragon Express 9**:\n1. 1 \u00d7 Jeera Rice = \u20b9341\nTotal **\u20b9341**, about 34 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dragon Express 9**:\n1. 1 \u00d7 Jeera Rice = \u20b9341\nTotal **\u20b9341**, about 34 min.\nAllergies checked: **dairy**\nDeliver to: Delhi (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_roe5cSdrLRtw** from Dragon Express 9, \u20b9341, about 34 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 286,
+          "items": [
+            "Hyderabadi Chicken Biryani (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 37,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Hyderabadi Chicken Biryani (Combo)** (D1898), \u20b9286, Tiffin Express 76, about 25 min, spice 5/5\n2. **Hyderabadi Chicken Biryani** (D1880), \u20b9286, Tiffin Express 76, about 25 min, spice 4/5\n3. **Hyderabadi Chicken Biryani (Combo)** (D1900), \u20b9286, Tiffin Express 76, about 33 min, spice 4/5\n\n2 \u00d7 Hyderabadi Chicken Biryani (Combo) would be \u20b9572.\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Tiffin Express 76**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani (Combo) = \u20b9286\nTotal **\u20b9286**, about 25 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Tiffin Express 76**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani (Combo) = \u20b9286\nTotal **\u20b9286**, about 25 min.\nAllergies checked: **none on file**\nDeliver to: Hyderabad (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_7RuRQB8NsOw9** from Tiffin Express 76, \u20b9286, about 25 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 151,
+          "items": [
+            "Rasmalai (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 44,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Rasmalai (Large)** (D1167), \u20b9151, Coastal Point 47, about 57 min, spice 0/5\n2. **Jeera Rice** (D0404), \u20b9286, Masala Kitchen 17, about 29 min, spice 1/5\n3. **Paneer Butter Masala (Combo)** (D0417), \u20b9286, Masala Kitchen 17, about 27 min, spice 2/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Coastal Point 47**:\n1. 1 \u00d7 Rasmalai (Large) = \u20b9151\nTotal **\u20b9151**, about 57 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Coastal Point 47**:\n1. 1 \u00d7 Rasmalai (Large) = \u20b9151\nTotal **\u20b9151**, about 57 min.\nAllergies checked: **gluten**\nDeliver to: Pune (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_idj0In20XMKu** from Coastal Point 47, \u20b9151, about 57 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 341,
+          "items": [
+            "Masala Dosa (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 51,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "assistant": "No Chinese dish is safe for you within your limits, so these are other cuisines. Here are my picks that fit your diet and allergies:\n1. **Masala Dosa (Large)** (D0446), \u20b9341, Masala Junction 18, about 55 min, spice 1/5\n2. **Idli Sambar (Regular)** (D0447), \u20b9409, Masala Junction 18, about 35 min, spice 2/5\n3. **Rava Upma (Combo)** (D0435), \u20b9409, Masala Junction 18, about 40 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Junction 18**:\n1. 1 \u00d7 Masala Dosa (Large) = \u20b9341\nTotal **\u20b9341**, about 55 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Junction 18**:\n1. 1 \u00d7 Masala Dosa (Large) = \u20b9341\nTotal **\u20b9341**, about 55 min.\nAllergies checked: **soy**\nDeliver to: Chennai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_AflJmQh6cGPC** from Masala Junction 18, \u20b9341, about 55 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 7,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "make it two",
+          "assistant": "Which dish should I change? Your cart has nothing I can tell you mean.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 286,
+          "items": [
+            "Schezwan Fried Rice (Regular)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 44,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "assistant": "I won't add egg fried rice: it contains egg. Safe alternatives:\n1. **Schezwan Fried Rice (Regular)** (D2289), \u20b9286, Chaat Darbar 92, about 44 min, spice 5/5\n2. **Schezwan Fried Rice (Special)** (D2290), \u20b9286, Chaat Darbar 92, about 44 min, spice 5/5\n3. **Schezwan Fried Rice (Combo)** (D2296), \u20b9286, Chaat Darbar 92, about 32 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Chaat Darbar 92**:\n1. 1 \u00d7 Schezwan Fried Rice (Regular) = \u20b9286\nTotal **\u20b9286**, about 44 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Chaat Darbar 92**:\n1. 1 \u00d7 Schezwan Fried Rice (Regular) = \u20b9286\nTotal **\u20b9286**, about 44 min.\nAllergies checked: **egg**\nDeliver to: Mumbai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_SI7JM9L-hQUF** from Chaat Darbar 92, \u20b9286, about 44 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 100,
+          "items": [
+            "Gulab Jamun (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 32,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Gulab Jamun (Combo)** (D2773), \u20b9100, Sweet Co 111, about 51 min, spice 0/5\n2. **Fruit Custard (Large)** (D2766), \u20b9126, Sweet Co 111, about 33 min, spice 1/5\n3. **Peanut Chikki (Special)** (D2165), \u20b9100, Dosa Co 87, about 38 min, spice 0/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Sweet Co 111**:\n1. 1 \u00d7 Gulab Jamun (Combo) = \u20b9100\nTotal **\u20b9100**, about 51 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Sweet Co 111**:\n1. 1 \u00d7 Gulab Jamun (Combo) = \u20b9100\nTotal **\u20b9100**, about 51 min.\nAllergies checked: **tree nut**\nDeliver to: Delhi (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_Ac0a2BZGPzYz** from Sweet Co 111, \u20b9100, about 51 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 272,
+          "items": [
+            "Idli Sambar (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 36,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Large)** (D1438), \u20b9272, Dosa Darbar 58, about 51 min, spice 0/5\n2. **Mysore Masala Dosa (Special)** (D1435), \u20b9341, Dosa Darbar 58, about 56 min, spice 4/5\n3. **Masala Dosa (Large)** (D1433), \u20b9272, Dosa Darbar 58, about 36 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Idli Sambar (Large) = \u20b9272\nTotal **\u20b9272**, about 51 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Idli Sambar (Large) = \u20b9272\nTotal **\u20b9272**, about 51 min.\nAllergies checked: **dairy**\nDeliver to: Hyderabad (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_P1nE-cWLmkcR** from Dosa Darbar 58, \u20b9272, about 51 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 286,
+          "items": [
+            "Butter Chicken (Special)"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "turns": 4,
+      "latency_ms": 44,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "assistant": "I couldn't find chicken biryani in Pune. Safe alternatives:\n1. **Butter Chicken (Special)** (D0416), \u20b9286, Masala Kitchen 17, about 29 min, spice 3/5\n2. **Kung Pao Chicken (Combo)** (D1464), \u20b9277, Grill Cafe 59, about 36 min, spice 5/5\n3. **Chicken Kathi Roll** (D1906), \u20b9171, Green Cafe 77, about 27 min, spice 3/5\n\n2 \u00d7 Butter Chicken (Special) would be \u20b9572.\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 1 \u00d7 Butter Chicken (Special) = \u20b9286\nTotal **\u20b9286**, about 29 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 1 \u00d7 Butter Chicken (Special) = \u20b9286\nTotal **\u20b9286**, about 29 min.\nAllergies checked: **none on file**\nDeliver to: Pune (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_wQLDhqZw7pwX** from Masala Kitchen 17, \u20b9286, about 29 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 409,
+          "items": [
+            "Idli Sambar (Regular)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 45,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Regular)** (D0447), \u20b9409, Masala Junction 18, about 35 min, spice 2/5\n2. **Medu Vada (Special)** (D0434), \u20b9409, Masala Junction 18, about 43 min, spice 1/5\n3. **Millet Khichdi (Regular)** (D0139), \u20b9405, Sweet House 6, about 43 min, spice 0/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Junction 18**:\n1. 1 \u00d7 Idli Sambar (Regular) = \u20b9409\nTotal **\u20b9409**, about 35 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Junction 18**:\n1. 1 \u00d7 Idli Sambar (Regular) = \u20b9409\nTotal **\u20b9409**, about 35 min.\nAllergies checked: **gluten**\nDeliver to: Chennai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_HlFz67eeDecR** from Masala Junction 18, \u20b9409, about 35 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 343,
+          "items": [
+            "Idli Sambar (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 49,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "assistant": "No Chinese dish is safe for you within your limits, so these are other cuisines. Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Combo)** (D0011), \u20b9343, Chaat Hub 1, about 53 min, spice 2/5\n2. **Masala Dosa (Combo)** (D0018), \u20b9343, Chaat Hub 1, about 40 min, spice 3/5\n3. **Medu Vada** (D0007), \u20b9286, Chaat Hub 1, about 48 min, spice 2/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\nAllergies checked: **soy**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_PNBrc9H4PB7h** from Chaat Hub 1, \u20b9343, about 53 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 7,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "make it two",
+          "assistant": "Which dish should I change? Your cart has nothing I can tell you mean.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 277,
+          "items": [
+            "Schezwan Fried Rice (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 53,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "assistant": "I won't add egg fried rice: it contains egg. Safe alternatives:\n1. **Schezwan Fried Rice (Combo)** (D0063), \u20b9277, Royal Point 3, about 41 min, spice 4/5\n2. **Schezwan Fried Rice (Regular)** (D0062), \u20b9184, Royal Point 3, about 31 min, spice 5/5\n3. **Schezwan Fried Rice** (D0055), \u20b9277, Royal Point 3, about 36 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Royal Point 3**:\n1. 1 \u00d7 Schezwan Fried Rice (Combo) = \u20b9277\nTotal **\u20b9277**, about 41 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Royal Point 3**:\n1. 1 \u00d7 Schezwan Fried Rice (Combo) = \u20b9277\nTotal **\u20b9277**, about 41 min.\nAllergies checked: **egg**\nDeliver to: Delhi (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_CRJin1SPJ7Fy** from Royal Point 3, \u20b9277, about 41 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 11,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": false,
+      "transcript": [
+        {
+          "user": "a dessert under 150",
+          "assistant": "I couldn't find any dessert in Hyderabad that is safe for you and costs \u20b9150 or less, from a restaurant that is open. I won't suggest an unsafe one. Would you like to try something else?",
+          "tools": [
+            "search_restaurants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 286,
+          "items": [
+            "Jeera Rice"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 56,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Jeera Rice** (D0404), \u20b9286, Masala Kitchen 17, about 29 min, spice 1/5\n2. **Chole Bhature (Special)** (D0411), \u20b9286, Masala Kitchen 17, about 29 min, spice 3/5\n3. **Schezwan Fried Rice (Combo)** (D1472), \u20b9231, Grill Cafe 59, about 54 min, spice 5/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 1 \u00d7 Jeera Rice = \u20b9286\nTotal **\u20b9286**, about 29 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Kitchen 17**:\n1. 1 \u00d7 Jeera Rice = \u20b9286\nTotal **\u20b9286**, about 29 min.\nAllergies checked: **dairy**\nDeliver to: Pune (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_2M9h9jimvlxA** from Masala Kitchen 17, \u20b9286, about 29 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 228,
+          "items": [
+            "Hyderabadi Chicken Biryani (Large)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 46,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chicken biryani for two",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Hyderabadi Chicken Biryani (Large)** (D2697), \u20b9228, Grill Darbar 108, about 35 min, spice 5/5\n2. **Hyderabadi Chicken Biryani (Regular)** (D2695), \u20b9286, Grill Darbar 108, about 45 min, spice 5/5\n3. **Hyderabadi Chicken Biryani** (D2677), \u20b9228, Grill Darbar 108, about 40 min, spice 4/5\n\n2 \u00d7 Hyderabadi Chicken Biryani (Large) would be \u20b9456.\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Grill Darbar 108**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani (Large) = \u20b9228\nTotal **\u20b9228**, about 35 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Grill Darbar 108**:\n1. 1 \u00d7 Hyderabadi Chicken Biryani (Large) = \u20b9228\nTotal **\u20b9228**, about 35 min.\nAllergies checked: **none on file**\nDeliver to: Chennai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_bD31LwfzHb_d** from Grill Darbar 108, \u20b9228, about 35 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 343,
+          "items": [
+            "Idli Sambar (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 4,
+      "turns": 4,
+      "latency_ms": 47,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "jain food, gluten free",
+          "assistant": "Here are my picks that fit your diet and allergies:\n1. **Idli Sambar (Combo)** (D0011), \u20b9343, Chaat Hub 1, about 53 min, spice 2/5\n2. **Medu Vada** (D0007), \u20b9286, Chaat Hub 1, about 48 min, spice 2/5\n3. **Rasmalai (Large)** (D0769), \u20b9124, Biryani Express 31, about 40 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Chaat Hub 1**:\n1. 1 \u00d7 Idli Sambar (Combo) = \u20b9343\nTotal **\u20b9343**, about 53 min.\nAllergies checked: **gluten**\nDeliver to: Bengaluru (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_t9-g9xQS0Xrt** from Chaat Hub 1, \u20b9343, about 53 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 184,
+          "items": [
+            "Veg Dum Biryani (Combo)"
+          ]
+        }
+      ],
+      "tool_calls": 5,
+      "turns": 4,
+      "latency_ms": 60,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "assistant": "No Chinese dish is safe for you within your limits, so these are other cuisines. Here are my picks that fit your diet and allergies:\n1. **Veg Dum Biryani (Combo)** (D1696), \u20b9184, Masala Cafe 68, about 41 min, spice 4/5\n2. **Rava Upma (Combo)** (D1838), \u20b9341, Desi Kitchen 74, about 36 min, spice 1/5\n3. **Mysore Masala Dosa (Large)** (D1834), \u20b9272, Desi Kitchen 74, about 43 min, spice 4/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Veg Dum Biryani (Combo) = \u20b9184\nTotal **\u20b9184**, about 41 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Masala Cafe 68**:\n1. 1 \u00d7 Veg Dum Biryani (Combo) = \u20b9184\nTotal **\u20b9184**, about 41 min.\nAllergies checked: **soy**\nDeliver to: Mumbai (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_qza4doTFOIRj** from Masala Cafe 68, \u20b9184, about 41 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [],
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 9,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "make it two",
+          "assistant": "Which dish should I change? Your cart has nothing I can tell you mean.",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad"
+      },
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "orders": [
+        {
+          "total": 409,
+          "items": [
+            "Lemon Rice (Special)"
+          ]
+        }
+      ],
+      "tool_calls": 6,
+      "turns": 4,
+      "latency_ms": 52,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "mode": "deterministic",
+      "feasible": true,
+      "transcript": [
+        {
+          "user": "egg fried rice please",
+          "assistant": "I couldn't find egg fried rice in Hyderabad. Safe alternatives:\n1. **Lemon Rice (Special)** (D1445), \u20b9409, Dosa Darbar 58, about 36 min, spice 2/5\n2. **Lemon Rice** (D1430), \u20b9409, Dosa Darbar 58, about 38 min, spice 1/5\n3. **Lemon Rice** (D1432), \u20b9272, Dosa Darbar 58, about 44 min, spice 1/5\n\nReply **add 1**, **add 2** or **add 3**, or ask for something else.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ]
+        },
+        {
+          "user": "add 1",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Lemon Rice (Special) = \u20b9409\nTotal **\u20b9409**, about 36 min.\n\nSay **checkout** to preview the order, or keep adding.",
+          "tools": [
+            "add_to_cart"
+          ]
+        },
+        {
+          "user": "checkout",
+          "assistant": "Cart from **Dosa Darbar 58**:\n1. 1 \u00d7 Lemon Rice (Special) = \u20b9409\nTotal **\u20b9409**, about 36 min.\nAllergies checked: **egg**\nDeliver to: Hyderabad (city centre; no street address set)\n\n**Place this order?** Reply **yes** or **no**. The confirmation lasts 5 minutes.",
+          "tools": [
+            "preview_order"
+          ]
+        },
+        {
+          "user": "yes",
+          "assistant": "Order placed! **ord_xUPH6M-rUKcn** from Dosa Darbar 58, \u20b9409, about 36 min. Say *track my order* any time.",
+          "tools": [
+            "place_order"
+          ]
+        }
+      ]
+    }
+  ]
+}
