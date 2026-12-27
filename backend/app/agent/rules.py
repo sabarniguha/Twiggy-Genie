@@ -298,6 +298,7 @@ def respond(turn: Turn):
         return
 
     pick = None
+    by_number = False  # in "add 2" the 2 names an option, it is not a quantity
     if m := re.search(r"\bd\d{4}\b", t):
         pick = {"id": m.group(0).upper()}
     elif options:
@@ -306,13 +307,14 @@ def respond(turn: Turn):
         if m:
             i = _index(m.group(1))
             pick = options[i - 1] if i <= len(options) else None
+            by_number = True
         elif re.search(r"\b(add|take|have)\b", t):
             pick = next((o for o in options if o["name"].split(" (")[0].lower() in t), None)
             if not pick and re.fullmatch(r"(add|take|i'?ll (take|have)) (it|that|this)( please)?[.!]?", t):
                 pick = options[0]
     if pick:
         p = nlu.parse(t)
-        quantity = p.get("quantity") or state["quantity"]
+        quantity = (None if by_number else p.get("quantity")) or state["quantity"]
         swap = state.pop("swap_out", None)
         state["swap_out"] = None
         if swap:
