@@ -113,7 +113,8 @@ def run(user, message: str, api_key: str | None = None):
             handled = yield from _confirmation_gate(turn, pending, pending_add)
         if not handled:
             key = (api_key or "").strip() or settings.groq_api_key
-            if key:
+            simple = re.fullmatch(r"(add [1-3]|check ?out|show (my )?cart)[.!]?", nlu.clean(message))
+            if key and not (simple and (state["options"] or not simple.group(1).startswith("add"))):
                 try:
                     mode = "groq"
                     yield from llm.respond(turn, key, parsed, usage)
@@ -123,6 +124,9 @@ def run(user, message: str, api_key: str | None = None):
                     yield {"type": "notice", "message": f"{e}. Using built-in mode."}
                     if any(n in ("add_to_cart", "cancel_order") for n in turn.tool_calls):
                         yield from turn.say("I lost the AI connection part-way. Say *show cart* to check.")
+                    elif turn.state["pending"]:  # the preview already ran; do not run it twice
+                        yield from turn.say(f"Your preview for ₹{turn.state['pending']['total']} is ready. "
+                                            "**Place this order?** Reply **yes** or **no**.")
                     else:
                         yield from rules.respond(turn)
             else:
