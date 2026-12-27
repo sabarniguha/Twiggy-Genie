@@ -47,6 +47,10 @@ def get_restaurant(restaurant_id: str):
     return row
 
 
+DESCRIPTIVE_WORDS = {"spicy", "mild", "hot", "vegetarian", "vegan", "food", "dish", "dishes", "something",
+                     "meal", "lunch", "dinner"}
+
+
 def search_dishes(user=None, restrictions: Restrictions | None = None, *, city=None, cuisine=None,
                   query=None, veg_only=None, max_price=None, min_rating=None, max_eta=None,
                   min_spice=None, max_spice=None, restaurant_id=None, open_only=True,
@@ -69,7 +73,8 @@ def search_dishes(user=None, restrictions: Restrictions | None = None, *, city=N
             args.append(value)
     if veg_only:
         sql += " AND d.veg_type='veg'"
-    words = re.findall(r"[a-z0-9]+", (query or "").lower())
+    # AI clients often put descriptions ("spicy food") in the text search; no dish is named that
+    words = [w for w in re.findall(r"[a-z0-9]+", (query or "").lower()) if w not in DESCRIPTIVE_WORDS]
     if words:  # all words in the dish name, or all words in the restaurant name / cuisine
         in_dish = " AND ".join("LOWER(d.name) LIKE ?" for _ in words)
         in_place = " AND ".join("LOWER(r.name || ' ' || r.cuisine) LIKE ?" for _ in words)
