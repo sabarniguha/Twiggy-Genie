@@ -87,6 +87,11 @@ class FakeGroq(BaseHTTPRequestHandler):
         FakeGroq.seen.append((self.headers["Authorization"],
                               json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
         delta = FakeGroq.script.pop(0) if FakeGroq.script else {"content": "Done."}
+        if delta == 429:
+            self.send_response(429)
+            self.send_header("retry-after", "0")
+            self.end_headers()
+            return
         chunks = [{"choices": [{"delta": delta}]},
                   {"choices": [], "usage": {"prompt_tokens": 100, "completion_tokens": 20}}]
         body = "".join(f"data: {json.dumps(c)}\n\n" for c in chunks) + "data: [DONE]\n\n"
@@ -147,3 +152,33 @@ def test_vague_replies_do_not_place(client, make_user, chat, reply):
 def test_unknown_allergy_is_not_silently_ignored(client, make_user, chat):
     text, events = chat(make_user(), "dinner please, I am allergic to sesame")
     assert "can't filter for sesame" in text and not events[-1]["tool_calls"]
+
+
+def test_groq_cards_match_numbers_and_spice_is_enforced(client, make_user, chat, groq):
+    h = make_user("veg", budget=500)
+    groq.script = [429, tool("search_restaurants", min_spice=1), {"content": "Here they are."}]
+    _, events = chat(h, "something spicy under 300", {"X-Groq-Api-Key": "k"})
+    cards = next(e["items"] for e in events if e["type"] == "dishes")
+    assert events[-1]["mode"] == "groq" and all(d["spice_level"] >= 3 for d in cards)
+    told = json.loads(groq.seen[-1][1]["messages"][-1]["content"])["options"]
+    assert [o["id"] for o in told] == [d["id"] for d in cards]
+    calls = len(groq.seen)
+    chat(h, "add 2", {"X-Groq-Api-Key": "k"})
+    assert [i["dish_id"] for i in cart(client, h)["items"]] == [cards[1]["id"]] and len(groq.seen) == calls
+
+
+def test_rate_limit_after_preview_does_not_preview_twice(client, make_user, chat, groq):
+    h = make_user("veg")
+    chat(h, "add D0001", {})
+    groq.script = [tool("preview_order"), 429, 429]
+    _, events = chat(h, "I am ready to pay", {"X-Groq-Api-Key": "k"})
+    assert events[-1]["tool_calls"] == ["preview_order"]
+
+
+@pytest.mark.parametrize("number", [1, 2, 3])
+def test_add_n_picks_option_n_with_quantity_one(client, make_user, chat, number):
+    h = make_user("veg")
+    _, events = chat(h, "something spicy under 300")
+    cards = next(e["items"] for e in events if e["type"] == "dishes")
+    chat(h, f"add {number}")
+    assert [(i["dish_id"], i["quantity"]) for i in cart(client, h)["items"]] == [(cards[number - 1]["id"], 1)]
