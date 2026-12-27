@@ -3,6 +3,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,6 +16,19 @@ from .safety import CommerceError
 
 log = logging.getLogger("twiggy")
 DIST = ROOT / "frontend" / "dist"
+
+
+def _seed_demo_account():
+    """Hosts without a disk wipe the database on every deploy; recreate one login from the environment."""
+    email, password = os.getenv("DEMO_EMAIL", "").strip(), os.getenv("DEMO_PASSWORD", "")
+    if not email or len(password) < 8:
+        return
+    try:
+        auth.create_user(email, password, name="Demo", city="Bengaluru", diet="veg", budget=1000,
+                         require_approval=1)
+    except CommerceError as e:
+        if e.code != "email_taken":  # already there (a disk kept it)
+            raise
 
 
 async def _simulate():
@@ -33,6 +47,7 @@ def create_app():
     async def lifespan(_app):
         counts = await asyncio.to_thread(db.init_db)
         geo.city_centres.cache_clear()
+        await asyncio.to_thread(_seed_demo_account)
         log.info("dataset loaded: %s", counts)
         async with mcp_server.session_manager.run():
             task = asyncio.create_task(_simulate())
