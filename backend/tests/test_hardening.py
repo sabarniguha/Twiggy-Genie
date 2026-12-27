@@ -132,3 +132,11 @@ def test_ordering_an_allergen_dish_does_not_ask(client, message):
 def test_untagged_foods_stop_and_ask(make_user, chat, message):
     _, events = chat(make_user(), message)
     assert events[-1]["tool_calls"] == []
+
+
+@pytest.mark.parametrize("query", ["spicy", "spicy vegetarian food"])
+def test_descriptive_words_do_not_empty_the_search(client, make_user, query):
+    from app import auth, tools
+    user = auth.user_from_header(make_user(diet="veg", allergens=["peanut"])["Authorization"])
+    found = tools.search_restaurants(user, query=query, max_price=300, max_eta_minutes=30, min_spice=3)
+    assert found["restaurants"]
